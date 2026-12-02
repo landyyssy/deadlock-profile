@@ -98,7 +98,7 @@ let s=(p.stats||[]).slice(-1)[0]||{},cu={},hs=(s.custom_user_stats||[]).map(x=>c
 (p.items||[]).slice().sort((a,b)=>a.game_time_s-b.game_time_s).map(i=>{let x=N.it[i.item_id];
 if(x&&x[1]!='-')lean||it.push([x[1],x[2],n36(i.game_time_s),n36(i.sold_time_s)].join());
 else if(AB[i.item_id])sk.push([AB[i.item_id],n36(i.game_time_s)].join())});
-return[p.team,p.hero_id,p.account_id,p.level||s.level||0,p.kills,p.deaths,p.assists,p.net_worth,p.last_hits,p.denies,s.player_damage||0,s.player_damage_taken||0,s.boss_damage||0,s.player_healing||0,shot?Math.round(hit/shot*100):-1,hit?Math.round((cu['Enemy Hero Accuracy##Headshots']||0)/hit*100):-1,dead,cu['PowerUp Permanent']||0,p.mvp_rank||0,...(lean?[s.damage_mitigated||0]:[])].join()+(lean?'':'~'+it.join('!'))+'~'+sk.join('!')})].join(';')}
+return[p.team,p.hero_id,p.account_id,p.level||s.level||0,p.kills,p.deaths,p.assists,p.net_worth,p.last_hits,p.denies,s.player_damage||0,s.player_damage_taken||0,s.boss_damage||0,s.player_healing||0,shot?Math.round(hit/shot*100):-1,hit?Math.round((cu['Enemy Hero Accuracy##Headshots']||0)/hit*100):-1,dead,cu['PowerUp Permanent']||0,p.mvp_rank||0,...(lean?[s.damage_mitigated||0,s.heal_prevented||0]:[])].join()+(lean?'':'~'+it.join('!'))+'~'+sk.join('!')})].join(';')}
 var C={
 o:()=>{if(A>0)save('dpown',''+A);show(load('dpown')||'-','f')},
 s:()=>{let k='dpset:'+decodeURIComponent(q[2]||''),v=decodeURIComponent(q[3]||'');if(/^[\w.,-]{1,700}$/.test(v))save(k,v);show(load(k)||'-','f')},
