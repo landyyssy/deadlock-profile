@@ -1,10 +1,10 @@
 <!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; connect-src 'self' https://api.deadlock-api.com https://dp-count.dlplus-stats.workers.dev; worker-src 'self'"><title>-</title><script>function main(HASH,send){
 var q=HASH.split(','),A=+q[0],m=q[1],last,
-K=('rwk'.includes(m)?'dp4:':'dp:')+q.join(','),S=localStorage,
+K=(m=='w'?'dp5:':'rk'.includes(m)?'dp4:':'dp:')+q.join(','),S=localStorage,
 load=k=>{try{return S.getItem(k)}catch(e){}},
-save=(k,v)=>{try{S.setItem(k,v)}catch(e){try{Object.keys(S).filter(x=>/^dp(3|4|wait|rec2?)?:/.test(x)).forEach(x=>S.removeItem(x));S.setItem(k,v)}catch(e){}}},
+save=(k,v)=>{try{S.setItem(k,v)}catch(e){try{Object.keys(S).filter(x=>/^dp(3|4|5|wait|rec2?)?:/.test(x)).forEach(x=>S.removeItem(x));S.setItem(k,v)}catch(e){}}},
 show=(s,kind)=>send(kind,s),
-hold=s=>{let l=(load('dplast')||'').split(' ').filter(k=>k&&k!=K&&(k.startsWith('dp4:')||S.removeItem(k)));l.push(K);while(l.length>14)try{S.removeItem(l.shift())}catch(e){}save('dplast',l.join(' '));save(K,s);show(s,'f')},
+hold=s=>{let l=(load('dplast')||'').split(' ').filter(k=>k&&k!=K&&(/^dp[45]:/.test(k)||S.removeItem(k)));l.push(K);while(l.length>14)try{S.removeItem(l.shift())}catch(e){}save('dplast',l.join(' '));save(K,s);show(s,'f')},
 P=s=>{if(m!='o'){save(K,s);save('dpt'+K,''+Date.now())}show(s,'f')},
 G=u=>{let w='dpwait:'+u.split('?')[0],one=/^matches\/\d/.test(u);if(!one&&!/^players\/\d/.test(u))w=w.replace(/\d+/g,'n');let [gl,gt]=(load('dpleft')||'').split('|');if(Date.now()<+load(w)||/^analytics/.test(u)&&gl!==''&&+gl<(/curve/.test(u)?.02:.16)&&Date.now()-gt<3e5)return Promise.reject(429);return fetch('https://api.deadlock-api.com/v1/'+u).then(r=>{if(r.status==429&&/\/match-history/.test(u))return r.json().catch(()=>0).then(j=>{if(Array.isArray(j))return j;save(w,''+(Date.now()+6e4));throw 429});if(r.status==429||r.status==503&&!one)save(w,''+(Date.now()+Math.min(600,Math.max(60,+r.headers.get('Retry-After')||180))*1e3));let g=r.headers.get('ratelimit-remaining');let gm=+r.headers.get('ratelimit-limit');if(g&&gm>=2e4&&gm<3e5)save('dpleft',g/gm+'|'+Date.now());if(!r.ok)throw r.status;return r.json()})},
 GM=(id,n=3)=>G('matches/'+id+'/metadata').catch(e=>{if(e==429||!n)throw e;return new Promise(r=>setTimeout(r,6e3)).then(()=>GM(id,n-1))}),
